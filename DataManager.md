@@ -5,19 +5,19 @@ The DataManager class allows you to write objects (Users and Products) into a fi
 The DataManager has only one constructor which is the default one.
 
 ## Writing
-To write an object into a file use the `save` methods:
-`void saveUser(const User&);`
-`void saveProduct(const Product&);`
+To write an object into a file use the `save` methods:  
+`void saveUser(const User&);`  
+`void saveProduct(const Product&);`  
 These methods will write the object into the end of file.
 
 ## Reading
-Reading is more tricky. You can read all objects from a file with `readAll` methods:
-`List<User*> readAllUsers();`
-`List<Product*> readAllProducts();`
-Or you can read all objects that match a given predicate with `read` methods:
-`List<User*> readUsers(bool (*)(const User&));`
-`List<Product*> readProducts(bool (*)(const Product&));`
-The predicate is a function that accepts a User or a Product and returns a bool value.
+Reading is more tricky. You can read all objects from a file with `readAll` methods:  
+`List<User*> readAllUsers();`  
+`List<Product*> readAllProducts();`  
+Or you can read all objects that match a given predicate with `read` methods:  
+`List<User*> readUsers(bool (*)(const User&));`  
+`List<Product*> readProducts(bool (*)(const Product&));`  
+The predicate is a function that accepts a User or a Product and returns a bool value.  
 **Note**: The read functions return a list of pointers. They point to a dynamically allocated memory, so they must be deleted manually!!
 
 ## Exceptions
