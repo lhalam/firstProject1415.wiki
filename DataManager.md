@@ -15,17 +15,22 @@ Reading is more tricky. You can read all objects from a file with `readAll` meth
 `List<User*> readAllUsers();`  
 `List<Product*> readAllProducts();`  
 Or you can read all objects that match a given predicate with `read` methods:  
-`List<User*> readUsers(bool (*)(const User&));`  
-`List<Product*> readProducts(bool (*)(const Product&));`  
-The predicate is a function that accepts a User or a Product and returns a bool value.  
+`List<User*> readUsers(function<bool(const User&)> predicate);`  
+`List<Product*> readProducts(function<bool(const Product&)> predicate);`  
+The predicate is a functional object (a function, a functor or a lambda expression) that accepts a User or a Product and returns a bool value.  
 **Note**: The read functions return a list of pointers. They point to a dynamically allocated memory, so they must be deleted manually!!
 
 ## Exceptions
-All methods can throw an exception of type `exception` if a file cannot be opened.
+All methods can throw an exception of type `exception` if a file cannot be opened. The `readProducts` and `readAllProducts` can throw an exception of type `exception` if the type of a saved product was specified incorrectly (which is virtually impossible).
 
 ## Miscellaneous
-The DataManger itself does nothing. It just calls a corresponding method of a service class (UserService or ProductService).
+The DataManger itself does nothing. It just calls a corresponding method of a service class (UserService or ProductService). That's why there's no need to use the service classes directly.
 
-Users are saved into Users.txt and products are saved into Products.txt.
+Users are saved into Users.txt and products are saved into Products.txt.  
+Another file - Assortment.txt - will include the quantity of every saved product.
 
-The `remove` methods might be added in future to support the removal of unused objects. Other methods might also be added.
+These methods will be added in the nearest future:  
+`removeById` - remove a single object with a given id   
+`remove` - remove all objects that match a predicate  
+`getById` - return a single object with a given id  
+Other methods might also be added.
