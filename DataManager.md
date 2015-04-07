@@ -14,11 +14,19 @@ These methods will write the object into the end of file.
 Reading is more tricky. You can read all objects from a file with `readAll` methods:  
 `List<User*> readAllUsers();`  
 `List<Product*> readAllProducts();`  
+
 Or you can read all objects that match a given predicate with `read` methods:  
 `List<User*> readUsers(function<bool(const User&)> predicate);`  
 `List<Product*> readProducts(function<bool(const Product&)> predicate);`  
 The predicate is a functional object (a function, a functor or a lambda expression) that accepts a User or a Product and returns a bool value.  
-**Note**: The read functions return a list of pointers. They point to a dynamically allocated memory, so they must be deleted manually!!
+
+You can also get a single object with these functions:  
+`getUserByLogin(string login, string password);`  
+`getUserById(int id);`  
+`getProductById(int id);`  
+These functions return a pointer to a single object or nullptr is there is no such project.  
+
+**Note**: The reading functions return a list of pointers or a single pointer. They point to a dynamically allocated memory, so they must be deleted manually!!
 
 ## Exceptions
 All methods can throw an exception of type `exception` if a file cannot be opened.  
@@ -31,7 +39,5 @@ Users are saved into Users.txt and products are saved into Products.txt.
 Another file - Assortment.txt - will include the quantity of every saved product.
 
 These methods will be added in the nearest future:  
-`removeById` - remove a single object with a given id   
 `remove` - remove all objects that match a predicate  
-`getById` - return a single object with a given id  
 Other methods might also be added.
