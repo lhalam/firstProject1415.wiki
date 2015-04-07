@@ -28,6 +28,12 @@ These functions return a pointer to a single object or nullptr is there is no su
 
 **Note**: The reading functions return a list of pointers or a single pointer. They point to a dynamically allocated memory, so they must be deleted manually!!
 
+##Quantity of products
+The `getQuantity` and `setQuantity` methods get or set the quantity of a product with a given id:  
+`int getQuantity(int id);`  
+`void setQuantity(int id, int newQuantity);`  
+The `getQuantity` returns -1 if there is no product with a given id.
+
 ## Exceptions
 All methods can throw an exception of type `exception` if a file cannot be opened.  
 The reading methods can throw an exception of type `exception` if the type of a saved product was specified incorrectly by the `save` method (which is virtually impossible).
@@ -36,7 +42,7 @@ The reading methods can throw an exception of type `exception` if the type of a 
 The DataManger itself does nothing. It just calls a corresponding method of a service class (UserService or ProductService). That's why there's no need to use the service classes directly.
 
 Users are saved into Users.txt and products are saved into Products.txt.  
-Another file - Assortment.txt - will include the quantity of every saved product.
+Another file - Assortment.txt - includes the quantity of every saved product.
 
 These methods will be added in the nearest future:  
 `remove` - remove all objects that match a predicate  
