@@ -30,7 +30,7 @@ These functions return a pointer to a single object or nullptr is there is no su
 
 ## Exceptions
 All methods can throw an exception of type `exception` if a file cannot be opened.  
-The `readProducts` and `readAllProducts` can throw an exception of type `exception` if the type of a saved product was specified incorrectly by the `save` method (which is virtually impossible).
+The reading methods can throw an exception of type `exception` if the type of a saved product was specified incorrectly by the `save` method (which is virtually impossible).
 
 ## Miscellaneous
 The DataManger itself does nothing. It just calls a corresponding method of a service class (UserService or ProductService). That's why there's no need to use the service classes directly.
