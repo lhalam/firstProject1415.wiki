@@ -29,11 +29,13 @@ These functions return a pointer to a single object or nullptr is there is no su
 **Note**: The reading functions return a list of pointers or a single pointer. They point to a dynamically allocated memory, so they must be deleted manually!!
 
 ##Quantity of products
-The `getQuantity` and `setQuantity` methods get or set the quantity of a product with a given id:  
+The `getQuantity`, `chageQuantity` and `setQuantity` methods get, change or set the quantity of a product with a given id:  
 `int getQuantity(int id);`  
+`void changeQuantity(int id, int newQuantity);` 
 `void setQuantity(int id, int newQuantity);`  
 The `getQuantity` method returns -1 if there is no product with a given id.  
-The `setQuantity` method sets a new quantity relative to the old quantity.
+The `changeQuantity` method sets a new quantity relative to the old quantity.
+The 'setQuantity" method sets a new quantity (no relation to the old quantity).
 
 ## Exceptions
 All methods can throw an exception of type `exception` if a file cannot be opened.  
